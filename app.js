@@ -140,21 +140,21 @@
         cStats.forEach(function(s, j){ s.classList.toggle("active", j === idx); });
       } } });
 
-  /* ---- runway lookbook: pinned scrub queue (own code on the 21st.dev component) ---- */
+  /* ---- runway lookbook: pinned scrub queue, smoothed (own code on the 21st.dev component) ---- */
   var RW_LOOKS = [
     { name:"Crimson & Gold", pieces:[["Embroidered Bridal Lehenga",0],["Sheer Embroidered Dupatta",1]] },
     { name:"Emerald Silk",    pieces:[["Silk Saree, Gold Border",0],["Gold Jhumka Earrings",1]] },
     { name:"Rose Pink",       pieces:[["Embroidered Lehenga",0],["Sheer Pink Dupatta",1]] },
     { name:"Mint & Gold",     pieces:[["Punjabi Suit, Gold Neckline",0],["Matching Dupatta",1]] },
-    { name:"Ultramarine",     pieces:[["Patola Print Silk Saree",0],["Festive Bangle Stack",1]] },
-    { name:"Festive Multicolour", pieces:[["Print-Panel Lehenga",0],["Embroidered Blouse",1]] }
+    { name:"Ultramarine",     pieces:[["Patola Print Silk Saree",0],["Festive Bangle Stack",1]] }
   ];
-  var rwStage = $("#rwStage"), rwTrack = $("#rwRailTrack"), rwLookEl = $("#rwLook"), rwShop = $("#rwShop");
-  if (rwStage){
+  var RW_N = RW_LOOKS.length;
+  var rwStage = $("#rwStage"), rwRail = $("#rwRail"), rwLookEl = $("#rwLook"), rwShop = $("#rwShop");
+  if (rwStage && rwRail){
     var rwModels = [];
-    for (var k = 0; k <= 6; k++){
+    for (var k = 0; k <= RW_N; k++){
       (function(k){
-        var li = k % 6;
+        var li = k % RW_N;
         var b = document.createElement("button");
         b.className = "rw-model"; b.type = "button";
         b.setAttribute("aria-label", "Look 0" + (li + 1) + ": " + RW_LOOKS[li].name);
@@ -164,7 +164,10 @@
       })(k);
     }
     var rwShadow = document.createElement("div"); rwShadow.className = "rw-shadow"; rwStage.appendChild(rwShadow);
+    var rwGroups = [];
     RW_LOOKS.forEach(function(look, li){
+      var g = document.createElement("div");
+      g.className = "rw-group" + (li === 0 ? " active" : "");
       look.pieces.forEach(function(piece, pi){
         var card = document.createElement("div");
         card.className = "rw-card" + ((li + pi) % 2 ? " alt" : "");
@@ -174,39 +177,53 @@
           '<span class="rw-prow"><span class="rw-price">Price on enquiry</span>' +
           '<a class="rw-plus" target="_blank" rel="noopener" href="' + WA + "?text=" +
           encodeURIComponent("Hi Blomz Fashion, I'd like to enquire about the " + piece[0] + " (Look 0" + (li + 1) + ")") + '">+</a></span></div>';
-        rwTrack.appendChild(card);
+        g.appendChild(card);
       });
+      rwRail.appendChild(g); rwGroups.push(g);
     });
-    var rwP = 0, rwST = null;
-    function rwRender(){
-      var p = rwP;
+    gsap.set(rwGroups[0], { opacity: 1, y: 0 });
+    var rwTarget = 0, rwCur = 0, rwST = null, rwIdx = -1;
+    function rwRender(p){
       rwModels.forEach(function(b, k){
         var rel = k - p, x, sc, blur, op, y, z;
         if (rel >= 0){
-          x = -rel * 96; sc = Math.max(0.42, 1 - rel * 0.21); blur = Math.min(9, rel * 4.5);
-          op = rel > 3.4 ? 0 : 1 - rel * 0.16; y = rel * 30; z = 20 - Math.round(rel);
+          x = -rel * 88; sc = Math.max(0.45, 1 - rel * 0.21); blur = Math.min(9, rel * 4.5);
+          op = rel > 3.2 ? 0 : 1 - rel * 0.16; y = rel * 28; z = 20 - Math.round(rel);
         } else {
           var a = -rel;
-          x = a * 460; sc = 1 + a * 0.05; blur = a * 2; op = Math.max(0, 1 - a * 1.5); y = 0; z = 5;
+          x = a * 430; sc = 1 + a * 0.04; blur = a * 2; op = Math.max(0, 1 - a * 1.6); y = 0; z = 5;
         }
         b.style.zIndex = z;
         gsap.set(b, { xPercent:-50, x:x, y:y, scale:sc, filter:"blur(" + blur.toFixed(2) + "px)", opacity:op });
       });
-      var idx = Math.round(p) % 6;
-      rwLookEl.textContent = "Look 0" + (idx + 1);
-      rwShop.href = WA + "?text=" + encodeURIComponent("Hi Blomz Fashion, I'd like to shop Look 0" + (idx + 1) + " — " + RW_LOOKS[idx].name);
-      var card = $(".rw-card", rwTrack);
-      if (card) gsap.set(rwTrack, { y: -p * card.offsetHeight * 2 });
+      var idx = Math.round(p) % RW_N;
+      if (idx !== rwIdx){
+        rwIdx = idx;
+        rwLookEl.textContent = "Look 0" + (idx + 1);
+        rwShop.href = WA + "?text=" + encodeURIComponent("Hi Blomz Fashion, I'd like to shop Look 0" + (idx + 1) + " — " + RW_LOOKS[idx].name);
+        rwGroups.forEach(function(g, gi){
+          var on = gi === idx;
+          g.classList.toggle("active", on);
+          gsap.to(g, { opacity: on ? 1 : 0, y: on ? 0 : 14, duration: 0.55, ease: "power2.out", overwrite: "auto" });
+        });
+      }
     }
     var rwProxy = { p: 0 };
-    gsap.to(rwProxy, { p: 6, ease: "none",
-      scrollTrigger: { trigger: ".runway", start: "top top", end: "+=420%", pin: true, scrub: 0.7,
-        onUpdate: function(){ rwP = rwProxy.p; rwRender(); },
+    gsap.to(rwProxy, { p: RW_N, ease: "none",
+      scrollTrigger: { trigger: ".runway", start: "top top", end: "+=360%", pin: true, scrub: 0.5, refreshPriority: 1,
+        onUpdate: function(){ rwTarget = rwProxy.p; },
         onRefresh: function(self){ rwST = self; } } });
-    rwRender();
+    /* smoothing loop: the queue eases toward the scroll position every frame */
+    gsap.ticker.add(function(){
+      rwTarget = rwProxy.p;
+      rwCur += (rwTarget - rwCur) * 0.075;
+      if (Math.abs(rwTarget - rwCur) < 0.0005) rwCur = rwTarget;
+      rwRender(rwCur);
+    });
+    rwRender(0);
     function rwJump(k){
       if (!rwST) return;
-      var y = rwST.start + (k / 6) * (rwST.end - rwST.start);
+      var y = rwST.start + (k / RW_N) * (rwST.end - rwST.start);
       if (window.__blomzLenis) window.__blomzLenis.scrollTo(y, { duration: 1.4 });
       else window.scrollTo({ top: y, behavior: "smooth" });
     }
