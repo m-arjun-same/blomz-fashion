@@ -201,6 +201,8 @@
         rwIdx = idx;
         rwLookEl.textContent = "Look 0" + (idx + 1);
         rwShop.href = WA + "?text=" + encodeURIComponent("Hi Blomz Fashion, I'd like to shop Look 0" + (idx + 1) + " — " + RW_LOOKS[idx].name);
+        var rwCap = document.getElementById("rwCaption");
+        if (rwCap) rwCap.textContent = RW_LOOKS[idx].name + " — " + RW_LOOKS[idx].pieces.map(function (p) { return p[0]; }).join(" · ");
         rwGroups.forEach(function(g, gi){
           var on = gi === idx;
           g.classList.toggle("active", on);
