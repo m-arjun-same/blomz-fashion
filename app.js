@@ -58,9 +58,9 @@
     var st = $("#statementText"); if (st) st.innerHTML = st.textContent; return; }
   gsap.registerPlugin(ScrollTrigger);
 
-  /* Lenis smooth scroll, tied to ScrollTrigger */
+  /* Lenis smooth scroll, tied to ScrollTrigger — syncTouch so PHONES get the smooth glide too */
   if (window.Lenis){
-    var lenis = new Lenis({ lerp: 0.09 });
+    var lenis = new Lenis({ lerp: 0.085, syncTouch: true, touchMultiplier: 1.3 });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -72,10 +72,32 @@
     });
   }
 
+  /* hero intro: image settles, eyebrow + headline rise in on load */
+  gsap.fromTo(".hero-media", { scale:1.14 }, { scale:1, duration:2.2, ease:"power2.out" });
+  gsap.fromTo(".hero-text .eyebrow, .hero-text h1",
+    { y:70, opacity:0 }, { y:0, opacity:1, duration:1.3, ease:"power3.out", stagger:0.18, delay:0.25 });
+
   /* reveals: fade + rise, staggered within rows */
   $$(".reveal").forEach(function(el){
     gsap.to(el, { opacity:1, y:0, duration:1.1, ease:"power3.out",
       scrollTrigger:{ trigger:el, start:"top 88%" } });
+  });
+
+  /* image reveals: un-clip upward + settle scale, every photo on the page */
+  $$(".panel, .world, .story-img, .tile-grid img").forEach(function(el){
+    var img = el.tagName === "IMG" ? el : $("img", el);
+    if (!img) return;
+    gsap.fromTo(img, { clipPath:"inset(12% 0 0 0)", scale:1.12 },
+      { clipPath:"inset(0% 0 0 0)", scale:1, duration:1.4, ease:"power3.out",
+        scrollTrigger:{ trigger:el, start:"top 86%" } });
+  });
+  /* gallery tiles stagger in */
+  gsap.from(".tile-grid img", { opacity:0, y:50, duration:0.9, ease:"power3.out", stagger:0.07,
+    scrollTrigger:{ trigger:".tile-grid", start:"top 85%" } });
+  /* continuous parallax drift on split panels + story image */
+  $$(".panel img").forEach(function(img){
+    gsap.fromTo(img, { yPercent:-6 }, { yPercent:6, ease:"none",
+      scrollTrigger:{ trigger:img.closest(".panel"), start:"top bottom", end:"bottom top", scrub:true } });
   });
   $$(".drag-row").forEach(function(row){
     gsap.from($$(".card", row), { opacity:0, y:60, duration:1, ease:"power3.out", stagger:0.12,
