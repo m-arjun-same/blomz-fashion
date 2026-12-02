@@ -3,70 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blomz Fashion — Elegant Indian Wear, Singapore</title>
-<meta name="description" content="Blomz Fashion — elegant Indian wear for every occasion. Suits, lehengas, accessories and more at 147A Selegie Road, Singapore. Grand Opening 19 December 2026.">
+<title>BLOMZ FASHION | House of Elegant Indian Wear</title>
+<meta name="description" content="Blomz Fashion — elegant Indian wear for every occasion. Suits, lehengas, shararas, accessories and made-to-order tailoring at 147A Selegie Road, Singapore. Grand Opening 19 December 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Archivo:wght@400;500;600&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- PRELOADER -->
-<div id="preloader" aria-hidden="true">
-  <div class="pre-count"><span id="preNum">0</span>%</div>
-</div>
-
 <!-- HEADER -->
-<header class="site-head">
-  <a class="brand" href="#top" aria-label="Blomz Fashion home">
-    <span class="brand-badge">B</span>
-    <span class="brand-name">BLOMZ<br>FASHION</span>
-  </a>
-  <div class="head-actions">
-    <a class="btn btn-yellow" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20RSVP%20for%20the%20Grand%20Opening%20on%2019%20December" target="_blank" rel="noopener">RSVP</a>
-    <button class="btn btn-menu" id="menuOpen" aria-label="Open menu">MENU <span class="burger" aria-hidden="true"></span></button>
+<header class="site-head" id="siteHead">
+  <nav class="head-nav" aria-label="Primary">
+    <a href="#bespoke">Bespoke Tailoring</a>
+    <a href="#worlds">Our World</a>
+    <a href="#story">The Boutique</a>
+    <a href="#festive">Shop</a>
+  </nav>
+  <a class="wordmark" href="#top">BLOMZ&nbsp;FASHION</a>
+  <div class="head-right">
+    <a class="head-link hide-m" href="https://wa.me/6593686357" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="head-link hide-m" href="#visit">Visit</a>
+    <a class="enquire" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20RSVP%20for%20the%20Grand%20Opening%20on%2019%20December" target="_blank" rel="noopener">Enquire</a>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>
 
-<!-- MENU PANEL -->
-<div class="menu-dim" id="menuDim"></div>
-<nav class="menu-panel" id="menuPanel" aria-label="Main menu">
-  <div class="menu-top">
-    <a class="btn btn-yellow" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20RSVP%20for%20the%20Grand%20Opening%20on%2019%20December" target="_blank" rel="noopener">RSVP</a>
-    <button class="menu-close" id="menuClose">CLOSE <span aria-hidden="true">×</span></button>
-  </div>
-  <ul class="menu-list">
-    <li><a href="#news">NEW IN</a></li>
-    <li class="has-sub">
-      <button class="menu-item-btn" data-sub="subCollections">COLLECTIONS <span class="m-arrow">↗</span></button>
-      <ul class="menu-sub" id="subCollections">
-        <li><a href="#spotlight">LEHENGAS</a></li>
-        <li><a href="#spotlight">PUNJABI SUITS</a></li>
-        <li><a href="#shop">SHARARAS</a></li>
-        <li><a href="#shop">DRESSES &amp; GOWNS</a></li>
-        <li><a href="#shop">ACCESSORIES</a></li>
-        <li><a href="#shop">PUNJABI JUTTIS</a></li>
-        <li><a href="#shop">FLORAL JEWELLERY</a></li>
-      </ul>
-    </li>
-    <li><a href="#opening">GRAND OPENING</a></li>
-    <li><a href="#live">LIVE SALES</a></li>
-    <li><a href="#visit">VISIT US</a></li>
-  </ul>
-  <div class="menu-quick">
-    <div>
-      <a href="#opening">Grand Opening</a>
-      <a href="#opening">Collections</a>
-      <a href="#live">Live Sales</a>
-    </div>
-    <div>
-      <a href="https://wa.me/6593686357" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="mailto:blomzfashion@gmail.com">Email</a>
-      <a href="#visit">Contact</a>
-    </div>
-  </div>
-</nav>
+<!-- MOBILE MENU -->
+<div class="m-menu" id="mMenu">
+  <button class="m-close" id="mClose" aria-label="Close menu">×</button>
+  <a href="#bespoke">Bespoke Tailoring</a>
+  <a href="#worlds">Our World</a>
+  <a href="#story">The Boutique</a>
+  <a href="#festive">Shop</a>
+  <a href="#visit">Visit Us</a>
+</div>
 
 <main id="top">
 
@@ -74,293 +45,301 @@
   <section class="hero">
     <div class="hero-media" aria-hidden="true">
       <img class="hero-slide active" src="assets/hero-sari.jpg" alt="">
-      <img class="hero-slide" src="assets/boutique.jpg" alt="">
       <img class="hero-slide" src="assets/lehenga2.jpg" alt="">
-      <div class="hero-shade"></div>
+      <img class="hero-slide" src="assets/boutique.jpg" alt="">
     </div>
-    <div class="hero-inner">
-      <div class="hero-script" aria-hidden="true">blomz</div>
-      <h1 class="hero-title" id="heroTitle">WE ARE BLOMZ</h1>
-      <p class="hero-event">SATURDAY 19 DECEMBER 5:00–7:00 PM AT SELEGIE COURT – SINGAPORE</p>
-      <p class="hero-match"><span class="crest">B</span> GRAND OPENING <span class="dash">-</span> BLOMZ FASHION <span class="crest">B</span></p>
+    <div class="hero-text">
+      <p class="eyebrow light"><span>Blomz Fashion</span> • <em>est. Singapore</em></p>
+      <h1>House of Elegant<br>Indian Wear</h1>
     </div>
   </section>
 
-  <!-- NEWS -->
-  <section class="sec" id="news">
-    <div class="sec-head">
-      <h2>NEW IN</h2>
-      <a class="sec-link" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20what%27s%20new%20in%20store%3F" target="_blank" rel="noopener">ASK ON WHATSAPP ↗</a>
+  <!-- STATEMENT -->
+  <section class="statement">
+    <p class="statement-text" id="statementText">Each piece at Blomz is more than clothing — it is a <em>one-of-a-kind treasure</em> for the days you will remember, chosen and finished with care for those who seek the <em>highest good</em> in both craft and celebration.</p>
+    <p class="attribution reveal">— The Blomz Fashion Boutique, Selegie</p>
+  </section>
+
+  <!-- SPLIT PANELS -->
+  <section class="split">
+    <a class="panel reveal" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20see%20your%20lehengas" target="_blank" rel="noopener">
+      <img src="assets/lehenga1.jpg" alt="Lehengas at Blomz Fashion" loading="lazy">
+      <div class="panel-text">
+        <h3>Lehengas</h3>
+        <p>Handcrafted festive pieces, chosen one by one, made to belong entirely to you.</p>
+        <span class="under-link light">View More</span>
+      </div>
+    </a>
+    <a class="panel panel-late reveal" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20see%20your%20accessories" target="_blank" rel="noopener">
+      <img src="assets/bangles.png" alt="Accessories at Blomz Fashion" loading="lazy">
+      <div class="panel-text dark">
+        <h3>Accessories</h3>
+        <p>Bangles, bindis and floral jewellery to finish a look that is entirely yours.</p>
+        <span class="under-link">View More</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- FESTIVE COLLECTION -->
+  <section class="collection" id="festive">
+    <div class="col-head reveal">
+      <h2>The Festive Collection</h2>
+      <a class="under-link" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20see%20the%20Festive%20Collection" target="_blank" rel="noopener">Discover</a>
     </div>
-    <div class="news-wrap">
-      <div class="news-track" id="newsTrack">
-        <article class="news-card">
-          <img src="assets/bridal.jpg" alt="Bridal lehenga at Blomz Fashion">
-          <div class="card-foot"><span class="tag">BOUTIQUE</span><span class="date">30-11-2026</span>
-          <h3>GRAND OPENING — YOU'RE INVITED, 19 DECEMBER</h3></div>
-        </article>
-        <article class="news-card">
-          <img src="assets/boutique.jpg" alt="Inside the new Blomz Fashion boutique">
-          <div class="card-foot"><span class="tag">BOUTIQUE</span><span class="date">20-11-2026</span>
-          <h3>A NEW CHAPTER BEGINS — SOFT LAUNCH 28 NOVEMBER</h3></div>
-        </article>
-        <article class="news-card">
-          <img src="assets/saree3.jpg" alt="Patola saree from the new collection">
-          <div class="card-foot"><span class="tag">BOUTIQUE</span><span class="date">14-11-2026</span>
-          <h3>WE'VE MOVED — BIGGER &amp; BETTER ON SELEGIE ROAD</h3></div>
-        </article>
-        <article class="news-card">
-          <img src="assets/lehenga4.jpg" alt="New lehenga arrivals">
-          <div class="card-foot"><span class="tag">NEW STOCK</span><span class="date">09-09-2026</span>
-          <h3>NEW STOCK JUST LANDED — FRESH ARRIVALS IN STORE</h3></div>
-        </article>
-        <article class="news-card">
-          <img src="assets/lehenga3.jpg" alt="Festive lehenga in the live sale">
-          <div class="card-foot"><span class="tag">LIVE SALE</span><span class="date">25-09-2026</span>
-          <h3>DIWALI SALE — 10% OFF ALL ITEMS ON OUR LIVE</h3></div>
-        </article>
-        <article class="news-card">
-          <img src="assets/bangles.png" alt="Floral jewellery and bangles collection">
-          <div class="card-foot"><span class="tag">COLLECTION</span><span class="date">06-07-2026</span>
-          <h3>FLORAL JEWELLERY — COMPLETE YOUR HALDI LOOK</h3></div>
-        </article>
-      </div>
-      <div class="news-arrows">
-        <button id="newsNext" aria-label="Next news">↗</button>
-        <button id="newsPrev" aria-label="Previous news" disabled>↙</button>
-      </div>
+    <div class="drag-row" data-drag>
+      <a class="card tall" href="https://wa.me/6593686357" target="_blank" rel="noopener">
+        <span class="card-imgs"><img src="assets/bridal.jpg" alt="Midnight and gold bridal lehenga"><img class="detail" src="assets/lehenga4.jpg" alt="" loading="lazy"></span>
+        <span class="card-name">Midnight &amp; Gold</span><span class="card-sub">Bridal Lehenga | Festive Collection</span>
+      </a>
+      <a class="card" href="https://wa.me/6593686357" target="_blank" rel="noopener">
+        <span class="card-imgs"><img src="assets/hero-sari.jpg" alt="Emerald silk saree" loading="lazy"><img class="detail" src="assets/saree3.jpg" alt="" loading="lazy"></span>
+        <span class="card-name">Emerald Silk</span><span class="card-sub">Saree | Festive Collection</span>
+      </a>
+      <a class="card" href="https://wa.me/6593686357" target="_blank" rel="noopener">
+        <span class="card-imgs"><img src="assets/lehenga2.jpg" alt="Rose pink lehenga" loading="lazy"><img class="detail" src="assets/lehenga3.jpg" alt="" loading="lazy"></span>
+        <span class="card-name">Rose Pink</span><span class="card-sub">Lehenga | Festive Collection</span>
+      </a>
+      <a class="card" href="https://wa.me/6593686357" target="_blank" rel="noopener">
+        <span class="card-imgs"><img src="assets/saree1.jpg" alt="Ultramarine patola saree" loading="lazy"><img class="detail" src="assets/saree2.jpg" alt="" loading="lazy"></span>
+        <span class="card-name">Ultramarine</span><span class="card-sub">Patola Saree | Festive Collection</span>
+      </a>
+      <a class="card" href="https://wa.me/6593686357" target="_blank" rel="noopener">
+        <span class="card-imgs"><img src="assets/lehenga4.jpg" alt="Rose pink lehenga" loading="lazy"><img class="detail" src="assets/bridal.jpg" alt="" loading="lazy"></span>
+        <span class="card-name">Festive Multicolour</span><span class="card-sub">Lehenga | Festive Collection</span>
+      </a>
+      <a class="card" href="https://wa.me/6593686357" target="_blank" rel="noopener">
+        <span class="card-imgs"><img src="assets/saree3.jpg" alt="Jade green saree" loading="lazy"><img class="detail" src="assets/hero-sari.jpg" alt="" loading="lazy"></span>
+        <span class="card-name">Jade Green</span><span class="card-sub">Saree | Festive Collection</span>
+      </a>
     </div>
   </section>
 
-  <!-- OPENING CENTRE -->
-  <section class="sec centre" id="opening">
-    <div class="sec-head centre-head">
-      <h2>THE OPENING</h2>
+  <!-- BESPOKE -->
+  <section class="bespoke" id="bespoke">
+    <img class="bespoke-bg" src="assets/boutique.jpg" alt="" loading="lazy">
+    <div class="bespoke-card reveal">
+      <h2>A piece made <em>only for you.</em></h2>
+      <p>The Blomz atelier accepts made-to-order tailoring — designed with you, fitted to you. Work directly with our boutique team: your palette, your motifs, your story, finished into a singular piece that belongs entirely to you.</p>
+      <a class="pill" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20a%20made-to-order%20piece" target="_blank" rel="noopener">Begin Your Order</a>
     </div>
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-tab="coming" role="tab">COMING UP</button>
-      <button class="tab" data-tab="collections" role="tab">COLLECTIONS</button>
-      <button class="tab" data-tab="celebrated" role="tab">CELEBRATED</button>
-    </div>
-
-    <div class="tab-pane active" id="pane-coming">
-      <div class="match-row">
-        <div class="m-date">19 DECEMBER<br><span>SATURDAY 17:00</span></div>
-        <div class="m-teams"><span class="crest">B</span> GRAND OPENING <span class="dash">-</span> 147A SELEGIE ROAD <span class="crest">B</span></div>
-        <div class="m-action"><a class="btn btn-yellow btn-sm" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20RSVP%20for%20the%20Grand%20Opening%20on%2019%20December" target="_blank" rel="noopener">RSVP</a></div>
-      </div>
-      <div class="match-row">
-        <div class="m-date">10 DECEMBER<br><span>THURSDAY</span></div>
-        <div class="m-teams"><span class="crest">B</span> RSVP DEADLINE <span class="dash">-</span> FOOD &amp; REFRESHMENTS <span class="crest">B</span></div>
-        <div class="m-action"><a class="btn btn-yellow btn-sm" href="https://wa.me/6593686357" target="_blank" rel="noopener">RSVP</a></div>
-      </div>
-      <div class="match-row">
-        <div class="m-date">EVERY WEEK<br><span>ON TIKTOK LIVE</span></div>
-        <div class="m-teams"><span class="crest">B</span> LIVE SALE <span class="dash">-</span> SHOP FROM HOME <span class="crest">B</span></div>
-        <div class="m-action"><a class="liveblog" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20when%20is%20your%20next%20live%20sale%3F" target="_blank" rel="noopener">ASK US</a></div>
-      </div>
-      <a class="full-link" href="https://wa.me/6593686357" target="_blank" rel="noopener">FULL DETAILS ON WHATSAPP ↗</a>
-    </div>
-
-    <div class="tab-pane" id="pane-collections">
-      <table class="stand-table">
-        <thead><tr><th></th><th>COLLECTION</th><th>SIZES</th><th>FOR</th></tr></thead>
-        <tbody>
-          <tr><td>1.</td><td>LEHENGAS</td><td>36–60</td><td>WEDDINGS &amp; FESTIVE</td></tr>
-          <tr><td>2.</td><td>PUNJABI SUITS</td><td>S–10XL</td><td>EVERY OCCASION</td></tr>
-          <tr class="us"><td>3.</td><td>BLOMZ FASHION</td><td>S–10XL</td><td>SIZES 36–60, EVERY BODY</td></tr>
-          <tr><td>4.</td><td>SHARARAS &amp; PLAZO SUITS</td><td>S–10XL</td><td>CELEBRATIONS</td></tr>
-          <tr><td>5.</td><td>DRESSES &amp; GOWNS</td><td>UP TO 60</td><td>EVENINGS &amp; EVENTS</td></tr>
-          <tr><td>6.</td><td>ACCESSORIES &amp; JUTTIS</td><td>ALL</td><td>THE FINISHING TOUCH</td></tr>
-        </tbody>
-      </table>
-      <a class="full-link" href="#shop">SEE THE SHOP ↗</a>
-    </div>
-
-    <div class="tab-pane" id="pane-celebrated">
-      <div class="match-row">
-        <div class="m-date">28 NOVEMBER<br><span>SATURDAY</span></div>
-        <div class="m-teams">SOFT LAUNCH <span class="dash">-</span> THE NEW BOUTIQUE OPENED</div>
-        <div class="m-action"><span class="score">OPENED</span></div>
-      </div>
-      <div class="match-row">
-        <div class="m-date">14 NOVEMBER<br><span>FRIDAY</span></div>
-        <div class="m-teams">THE MOVE <span class="dash">-</span> BIGGER &amp; BETTER SPACE</div>
-        <div class="m-action"><span class="score">MOVED</span></div>
-      </div>
-      <div class="match-row">
-        <div class="m-date">29 OCTOBER<br><span>WEDNESDAY</span></div>
-        <div class="m-teams">LIVE SALE <span class="dash">-</span> THANK YOU FOR SHOPPING LIVE</div>
-        <div class="m-action"><span class="score">SOLD</span></div>
-      </div>
-      <div class="match-row">
-        <div class="m-date">18 OCTOBER<br><span>SATURDAY</span></div>
-        <div class="m-teams">DIWALI <span class="dash">-</span> CELEBRATED WITH YOU</div>
-        <div class="m-action"><span class="score">SHONE</span></div>
-      </div>
-      <a class="full-link" href="#news">MORE IN NEW IN ↗</a>
+    <div class="bespoke-steps">
+      <div class="step reveal"><span class="roman">I</span><h4>Enquire</h4><p>A private conversation about your occasion, vision and desires.</p></div>
+      <div class="step reveal"><span class="roman">II</span><h4>Choose</h4><p>Fabric, palette and form, selected together from the collection.</p></div>
+      <div class="step reveal"><span class="roman">III</span><h4>Tailor</h4><p>Cut and fitted to you, finished by our own tailors.</p></div>
+      <div class="step reveal"><span class="roman">IV</span><h4>Collect</h4><p>Presented at the boutique, ready for your celebration.</p></div>
     </div>
   </section>
 
-  <!-- SPOTLIGHT CAROUSEL -->
-  <section class="spotlight" id="spotlight">
-    <div class="spot-track" id="spotTrack">
-      <article class="spot-slide">
-        <img src="assets/lehenga2.jpg" alt="Signature lehenga collection">
-        <div class="spot-info">
-          <p class="spot-script">signature collection</p>
-          <h3>LEHENGAS</h3>
-          <a class="btn btn-yellow" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20see%20your%20lehengas" target="_blank" rel="noopener">SHOP ON WHATSAPP</a>
+  <!-- THE BLOMZ WOMAN — pinned horizontal -->
+  <section class="woman" id="woman">
+    <div class="woman-track" id="womanTrack">
+      <div class="woman-panel">
+        <p class="eyebrow">The Blomz Woman</p>
+        <h2>The finest things are chosen quietly. <em>For the ones who notice.</em></h2>
+        <img class="woman-img" src="assets/suit1.jpg" alt="The Blomz woman in a Punjabi suit" loading="lazy">
+      </div>
+      <div class="woman-panel">
+        <p class="eyebrow">Born in Selegie</p>
+        <h2>Where Singapore <em>celebrates in colour.</em></h2>
+        <p class="woman-body">Our pieces are drawn from the great occasions of this island — weddings, Haldi mornings, festive evenings in Little India and beyond. Each one is a fragment of celebration, carried into the world.</p>
+        <a class="under-link" href="#festive">Discover our Collection</a>
+        <div class="pills" id="womanPills">
+          <button class="wpill active" data-img="assets/bridal.jpg">Midnight &amp; Gold</button>
+          <button class="wpill" data-img="assets/hero-sari.jpg">Emerald Silk</button>
+          <button class="wpill" data-img="assets/lehenga2.jpg">Rose Pink</button>
+          <button class="wpill" data-img="assets/saree1.jpg">Ultramarine</button>
         </div>
-      </article>
-      <article class="spot-slide">
-        <img src="assets/suit1.jpg" alt="Punjabi suits collection">
-        <div class="spot-info">
-          <p class="spot-script">signature collection</p>
-          <h3>PUNJABI SUITS</h3>
-          <a class="btn btn-yellow" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20see%20your%20Punjabi%20suits" target="_blank" rel="noopener">SHOP ON WHATSAPP</a>
-        </div>
-      </article>
-    </div>
-    <div class="spot-nav">
-      <button id="spotPrev" aria-label="Previous collection">↖</button>
-      <div class="spot-dots"><span class="dot active"></span><span class="dot"></span></div>
-      <button id="spotNext" aria-label="Next collection">↗</button>
+        <img class="woman-img" id="womanImg" src="assets/bridal.jpg" alt="Selected piece" loading="lazy">
+      </div>
     </div>
   </section>
 
-  <!-- LIVE SALES -->
-  <section class="sec" id="live">
-    <div class="sec-head">
-      <h2>LIVE SALES</h2>
-      <a class="sec-link" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20when%20is%20your%20next%20live%20sale%3F" target="_blank" rel="noopener">JOIN THE NEXT LIVE ↗</a>
-    </div>
-    <div class="tabs tabs-left">
-      <button class="tab active" data-vtab="recent">MOST RECENT</button>
-      <button class="tab" data-vtab="festive">FESTIVE</button>
-    </div>
-    <div class="video-grid" id="videoGrid">
-      <a class="video-card big" href="https://wa.me/6593686357" target="_blank" rel="noopener">
-        <img id="vidBig" src="assets/lehenga1.jpg" alt="Live sale feature">
-        <span class="v-tag">TIKTOK LIVE</span>
-        <span class="play" aria-hidden="true"></span>
-        <h3 id="vidBigTitle">LIVE SALE — 15% OFF ON TIKTOK LIVE</h3>
-      </a>
-      <a class="video-card" href="https://wa.me/6593686357" target="_blank" rel="noopener">
-        <img id="vidS1" src="assets/saree1.jpg" alt="Mega sale picks">
-        <span class="v-tag">LIVE SALE</span>
-        <span class="play" aria-hidden="true"></span>
-        <h3 id="vidS1Title">MEGA SALE — DRESSES &amp; GOWNS 20–40% OFF</h3>
-      </a>
-      <a class="video-card" href="https://wa.me/6593686357" target="_blank" rel="noopener">
-        <img id="vidS2" src="assets/saree2.jpg" alt="New arrivals live">
-        <span class="v-tag">NEW IN</span>
-        <span class="play" aria-hidden="true"></span>
-        <h3 id="vidS2Title">UNBOXING — NEW ARRIVALS, SIZES 36–60</h3>
-      </a>
+  <!-- A CLOSER LOOK — pinned, dark green -->
+  <section class="crafted" id="crafted">
+    <div class="crafted-inner">
+      <p class="eyebrow light">A Closer Look</p>
+      <h2>Chosen, <em>Not Mass-Made</em></h2>
+      <div class="crafted-stage">
+        <img class="craft-img active" src="assets/lehenga2.jpg" alt="A closer look at a Blomz piece">
+        <img class="craft-img" src="assets/saree1.jpg" alt="" loading="lazy">
+        <img class="craft-img" src="assets/bangles.png" alt="" loading="lazy">
+      </div>
+      <div class="stats">
+        <div class="stat active"><span class="stat-num">36–60</span><span class="stat-label">Sizes in Every Style</span></div>
+        <div class="stat"><span class="stat-num">S–10XL</span><span class="stat-label">Every Body Welcome</span></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Occasion-Ready</span></div>
+      </div>
+      <a class="under-link light" href="https://wa.me/6593686357" target="_blank" rel="noopener">View Pieces</a>
     </div>
   </section>
 
-  <!-- SHOP -->
-  <section class="sec" id="shop">
-    <div class="sec-head">
-      <h2>SHOP</h2>
-      <a class="sec-link" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener">ORDER ON WHATSAPP ↗</a>
+  <!-- EVERYDAY COLLECTION -->
+  <section class="collection" id="everyday">
+    <div class="col-head reveal">
+      <h2>The Everyday Collection</h2>
+      <a class="under-link" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20see%20the%20Everyday%20Collection" target="_blank" rel="noopener">Discover</a>
     </div>
-    <div class="shop-grid">
-      <a class="shop-card" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20see%20your%20suits" target="_blank" rel="noopener">
-        <img src="assets/suit1.jpg" alt="Suits collection"><h3>SUITS</h3>
+    <div class="drag-row" data-drag>
+      <a class="card" href="https://wa.me/6593686357" target="_blank" rel="noopener">
+        <span class="card-imgs"><img src="assets/suit1.jpg" alt="Mint Punjabi suit" loading="lazy"><img class="detail" src="assets/saree2.jpg" alt="" loading="lazy"></span>
+        <span class="card-name">Mint &amp; Gold</span><span class="card-sub">Punjabi Suit | Everyday Collection</span>
       </a>
-      <a class="shop-card" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20see%20your%20lehengas" target="_blank" rel="noopener">
-        <img src="assets/lehenga1.jpg" alt="Lehengas collection"><h3>LEHENGAS</h3>
+      <a class="card" href="https://wa.me/6593686357" target="_blank" rel="noopener">
+        <span class="card-imgs"><img src="assets/saree2.jpg" alt="Coffee chikankari saree" loading="lazy"><img class="detail" src="assets/saree3.jpg" alt="" loading="lazy"></span>
+        <span class="card-name">Coffee Chikankari</span><span class="card-sub">Saree | Everyday Collection</span>
       </a>
-      <a class="shop-card" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20see%20your%20accessories" target="_blank" rel="noopener">
-        <img src="assets/bangles.png" alt="Accessories collection"><h3>ACCESSORIES</h3>
+      <a class="card" href="https://wa.me/6593686357" target="_blank" rel="noopener">
+        <span class="card-imgs"><img src="assets/lehenga3.jpg" alt="Multicolour festive set" loading="lazy"><img class="detail" src="assets/lehenga4.jpg" alt="" loading="lazy"></span>
+        <span class="card-name">Festive Multicolour</span><span class="card-sub">Set | Everyday Collection</span>
+      </a>
+      <a class="card" href="https://wa.me/6593686357" target="_blank" rel="noopener">
+        <span class="card-imgs"><img src="assets/saree3.jpg" alt="Lotus patola saree" loading="lazy"><img class="detail" src="assets/hero-sari.jpg" alt="" loading="lazy"></span>
+        <span class="card-name">Lotus Patola</span><span class="card-sub">Saree | Everyday Collection</span>
+      </a>
+      <a class="card" href="https://wa.me/6593686357" target="_blank" rel="noopener">
+        <span class="card-imgs"><img src="assets/lehenga1.jpg" alt="Garden lehenga" loading="lazy"><img class="detail" src="assets/bridal.jpg" alt="" loading="lazy"></span>
+        <span class="card-name">Garden Lehenga</span><span class="card-sub">Lehenga | Everyday Collection</span>
+      </a>
+      <a class="card" href="https://wa.me/6593686357" target="_blank" rel="noopener">
+        <span class="card-imgs"><img src="assets/bangles.png" alt="Bangle stack" loading="lazy"><img class="detail" src="assets/lehenga2.jpg" alt="" loading="lazy"></span>
+        <span class="card-name">The Finishing Touch</span><span class="card-sub">Accessories | Everyday Collection</span>
       </a>
     </div>
   </section>
 
-  <!-- PARTNERS / FIND US -->
-  <section class="sec partners" id="partners">
-    <div class="sec-head">
-      <h2 class="with-script">FIND US <span class="h-script">everywhere</span></h2>
-      <a class="sec-link" href="https://wa.me/6593686357" target="_blank" rel="noopener">DM TO ORDER ↗</a>
+  <!-- CONSIDERED -->
+  <section class="considered">
+    <p class="eyebrow reveal">Considered</p>
+    <h2 class="reveal">Beautiful by principle, <em>not by accident.</em></h2>
+    <p class="considered-body reveal">Every Blomz piece is bought in small batches and finished in our own boutique — never mass produced, never anonymous. When a piece is gone, it is gone.</p>
+    <a class="under-link reveal" href="#story">Learn More</a>
+    <div class="pillars">
+      <div class="pillar reveal"><h4>Small-batch</h4><p>Never mass produced. Limited pieces, chosen by hand.</p></div>
+      <div class="pillar reveal"><h4>Made-to-order</h4><p>Tailoring to individual order, fitted in the boutique.</p></div>
+      <div class="pillar reveal"><h4>Every size</h4><p>Sizes 36–60, S to 10XL — beauty at every size.</p></div>
+      <div class="pillar reveal"><h4>Selegie made</h4><p>Every fitting finished in our own Singapore boutique.</p></div>
     </div>
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-row" id="mq1"></div>
-      <div class="marquee-row reverse" id="mq2"></div>
+  </section>
+
+  <!-- THREE WORLDS -->
+  <section class="worlds" id="worlds">
+    <div class="col-head reveal">
+      <h2>Three Worlds, One Boutique</h2>
     </div>
+    <p class="worlds-intro reveal">Every Blomz piece belongs to one of three worlds, each with its own soul, drawn from the celebrations that made it.</p>
+    <div class="world-grid">
+      <a class="world reveal" href="#festive">
+        <img src="assets/lehenga4.jpg" alt="The Festive world" loading="lazy">
+        <h3>Festive</h3>
+        <p>Wild colour rendered in fine thread. The joy of the celebration, made to last a lifetime.</p>
+        <span class="under-link">Explore Festive</span>
+      </a>
+      <a class="world reveal" href="#everyday">
+        <img src="assets/saree2.jpg" alt="The Everyday world" loading="lazy">
+        <h3>Everyday</h3>
+        <p>Quiet elegance for ordinary days — mineral tones and soft weaves, drawn from comfort and light.</p>
+        <span class="under-link">Explore Everyday</span>
+      </a>
+      <a class="world reveal" href="#bespoke">
+        <img src="assets/boutique.jpg" alt="The Bespoke world" loading="lazy">
+        <h3>Bespoke</h3>
+        <p>The craft made visible. A piece designed with you, and fitted only to you.</p>
+        <span class="under-link">Explore Bespoke</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- STORY / HERITAGE -->
+  <section class="story" id="story">
+    <p class="eyebrow reveal">Since 2025</p>
+    <h2 class="reveal">A new house of <em>Indian wear.</em></h2>
+    <a class="under-link reveal" href="#visit">Visit the Boutique</a>
+    <p class="story-body reveal">Blomz Fashion began on Selegie Road with a simple belief: elegant Indian wear for every occasion, and every body. In our first year we outgrew our first home — and moved to a bigger boutique on the same beloved street.</p>
+    <img class="story-img reveal" src="assets/boutique.jpg" alt="Inside the Blomz Fashion boutique" loading="lazy">
+    <div class="timeline">
+      <div class="tl reveal"><span class="tl-year">2025</span><span class="tl-label">The Beginning — Selegie Road</span></div>
+      <div class="tl reveal"><span class="tl-year">28 Nov 2026</span><span class="tl-label">Soft Launch — The New Boutique</span></div>
+      <div class="tl reveal"><span class="tl-year">19 Dec 2026</span><span class="tl-label">Grand Opening — Selegie Court</span></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <div class="col-head reveal">
+      <h2>@blomzfashion</h2>
+      <a class="under-link" href="https://wa.me/6593686357" target="_blank" rel="noopener">Shop the Look</a>
+    </div>
+    <div class="tile-grid">
+      <img src="assets/hero-sari.jpg" alt="In the boutique" loading="lazy">
+      <img src="assets/lehenga1.jpg" alt="In the boutique" loading="lazy">
+      <img src="assets/saree1.jpg" alt="In the boutique" loading="lazy">
+      <img src="assets/bangles.png" alt="In the boutique" loading="lazy">
+      <img src="assets/suit1.jpg" alt="In the boutique" loading="lazy">
+      <img src="assets/lehenga2.jpg" alt="In the boutique" loading="lazy">
+      <img src="assets/bridal.jpg" alt="In the boutique" loading="lazy">
+      <img src="assets/saree3.jpg" alt="In the boutique" loading="lazy">
+      <img src="assets/lehenga4.jpg" alt="In the boutique" loading="lazy">
+      <img src="assets/boutique.jpg" alt="In the boutique" loading="lazy">
+    </div>
+  </section>
+
+  <!-- GRAND OPENING -->
+  <section class="opening">
+    <h2 class="reveal">The Grand Opening</h2>
+    <p class="reveal">Saturday 19 December 2026, 5:00–7:00 PM at Selegie Court. Food and refreshments, and the full new collection — RSVP by 10 December.</p>
+    <a class="pill dark reveal" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20I%27d%20like%20to%20RSVP%20for%20the%20Grand%20Opening%20on%2019%20December" target="_blank" rel="noopener">RSVP on WhatsApp</a>
   </section>
 
 </main>
 
 <!-- FOOTER -->
 <footer id="visit">
-  <div class="foot-watermark" aria-hidden="true">blomz</div>
-  <div class="foot-grid">
-    <div class="foot-brand">
-      <span class="brand-badge big">B</span>
-      <p class="foot-tag">ELEGANT INDIAN WEAR FOR EVERY OCCASION</p>
-      <p class="foot-addr">147A SELEGIE ROAD, #02-147A<br>SELEGIE COURT, SINGAPORE 188313</p>
-    </div>
-    <nav class="foot-col">
-      <h4>COLLECTIONS</h4>
-      <a href="#spotlight">Lehengas</a><a href="#spotlight">Punjabi Suits</a><a href="#shop">Shararas</a>
-      <a href="#shop">Dresses &amp; Gowns</a><a href="#shop">Kurtis</a><a href="#shop">Accessories</a><a href="#shop">Punjabi Juttis</a>
-    </nav>
-    <nav class="foot-col">
-      <h4>THE BOUTIQUE</h4>
-      <a href="#opening">Grand Opening</a><a href="#news">Soft Launch</a><a href="#news">We've Moved</a>
-      <a href="#news">New In</a><a href="#live">Live Sales</a><a href="#partners">Find Us</a>
-    </nav>
-    <nav class="foot-col">
-      <h4>VISIT</h4>
-      <a href="#opening">Grand Opening — 19 Dec</a><a href="#opening">RSVP by 10 Dec</a>
-      <span class="foot-line">Tue–Sun 11:00–21:00</span>
-      <span class="foot-line">Selegie Court, Singapore</span>
-    </nav>
-    <nav class="foot-col">
-      <h4>CONTACT</h4>
-      <a href="https://wa.me/6593686357" target="_blank" rel="noopener">WhatsApp +65 9368 6357</a>
-      <a href="tel:+6593686357">Call +65 9368 6357</a>
-      <a href="mailto:blomzfashion@gmail.com">blomzfashion@gmail.com</a>
-      <a href="https://www.tiktok.com/@blomz.fashion" target="_blank" rel="noopener">TikTok @blomz.fashion</a>
-    </nav>
+  <div class="foot-news">
+    <h2>Be the first to know when a new piece exists.</h2>
+    <form class="news-form" id="newsForm">
+      <label>Your Email Address<input type="email" id="newsEmail" placeholder="Your Email Address" required></label>
+      <button type="submit" class="subscribe" id="newsBtn" disabled>Subscribe</button>
+      <label class="human"><input type="checkbox" id="newsHuman"> I am a human</label>
+    </form>
   </div>
-  <div class="foot-lower">
-    <div class="follow">
-      <h4>FOLLOW BLOMZ</h4>
-      <div class="follow-links">
-        <a href="https://wa.me/6593686357" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://www.tiktok.com/@blomz.fashion" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://www.facebook.com/people/Blomz-Fashion/61584921539122/" target="_blank" rel="noopener">Facebook</a>
-        <a href="mailto:blomzfashion@gmail.com">Email</a>
-      </div>
-    </div>
-    <div class="news-box">
-      <h4>THE LIST</h4>
-      <p>Be first to know about new stock and live sales, straight to your phone.</p>
-      <button class="btn btn-yellow" id="listOpen">JOIN THE LIST</button>
+  <div class="foot-grid">
+    <nav class="foot-col">
+      <h4>Collections</h4>
+      <a href="#festive">The Festive Collection</a>
+      <a href="#everyday">The Everyday Collection</a>
+      <a href="#bespoke">Bespoke Tailoring</a>
+      <a href="#festive">All Pieces</a>
+    </nav>
+    <nav class="foot-col">
+      <h4>The House</h4>
+      <a href="#story">About &amp; Our Story</a>
+      <a href="#woman">The Blomz Woman</a>
+      <a href="#worlds">Our World</a>
+      <a href="#crafted">A Closer Look</a>
+    </nav>
+    <nav class="foot-col">
+      <h4>Bespoke</h4>
+      <a href="#bespoke">Private Appointments</a>
+      <a href="https://wa.me/6593686357" target="_blank" rel="noopener">Customer Care</a>
+      <a href="mailto:blomzfashion@gmail.com">Email Us</a>
+      <a href="mailto:blomzfashion@gmail.com">blomzfashion@gmail.com</a>
+    </nav>
+    <div class="foot-col">
+      <h4>The Boutique</h4>
+      <p>147A Selegie Road, #02-147A<br>Selegie Court, Singapore 188313<br>Open: Tue – Sun, 11am – 9pm<br>WhatsApp: +65 9368 6357</p>
     </div>
   </div>
   <div class="foot-bar">
-    <span>© 2026 BLOMZ FASHION</span>
-    <a href="#top">Privacy</a><a href="#top">Disclaimer</a><a href="#visit">Contact</a><a href="#top">Cookies</a>
+    <span>© 2026 Blomz Fashion. All rights reserved.</span>
+    <span class="foot-links"><a href="#top">Privacy Policy</a> · <a href="#top">Terms &amp; Conditions</a></span>
+    <span class="foot-mono">BLOMZ</span>
+    <span>Made with care in Singapore</span>
   </div>
 </footer>
 
-<!-- LIST MODAL -->
-<div class="modal-dim" id="listModal">
-  <div class="modal">
-    <button class="modal-close" id="listClose" aria-label="Close">×</button>
-    <h3>JOIN THE LIST</h3>
-    <p>New stock, live sale alerts and the Grand Opening — on WhatsApp, no spam.</p>
-    <label>YOUR NAME<input id="listName" type="text" placeholder="Name"></label>
-    <label>YOUR NUMBER<input id="listPhone" type="tel" placeholder="+65 …"></label>
-    <a class="btn btn-yellow modal-btn" id="listSend" href="https://wa.me/6593686357?text=Hi%20Blomz%20Fashion%2C%20please%20add%20me%20to%20the%20list" target="_blank" rel="noopener">ADD ME ON WHATSAPP</a>
-  </div>
-</div>
-
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/lenis.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

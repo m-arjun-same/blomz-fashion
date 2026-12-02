@@ -1,31 +1,15 @@
-// Blomz Fashion — own code. Ponytail: vanilla JS only, no libraries.
+// Blomz Fashion v2 — own code on the AgnesToth UI. GSAP + ScrollTrigger + Lenis (as the reference).
 (function(){
   "use strict";
   var $ = function(s, c){ return (c||document).querySelector(s); };
   var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+  var WA = "https://wa.me/6593686357";
 
-  /* ---- hero title letter split ---- */
-  var title = $("#heroTitle");
-  var text = title.textContent;
-  title.textContent = "";
-  text.split("").forEach(function(ch, i){
-    var s = document.createElement("span");
-    s.className = "ch"; s.style.setProperty("--i", i);
-    s.innerHTML = ch === " " ? "&nbsp;" : ch;
-    title.appendChild(s);
-  });
-
-  /* ---- preloader: % counter, curtain lift, letters in ---- */
-  var pre = $("#preloader"), num = $("#preNum"), n = 0;
-  var tick = setInterval(function(){
-    n += Math.floor(Math.random()*14) + 6;
-    if (n >= 100){ n = 100; clearInterval(tick);
-      setTimeout(function(){ pre.classList.add("done"); title.classList.add("go");
-        setTimeout(function(){ pre.style.display = "none"; }, 900);
-      }, 180);
-    }
-    num.textContent = n;
-  }, 90);
+  /* ---- mobile menu ---- */
+  var mm = $("#mMenu");
+  $("#burger").addEventListener("click", function(){ mm.classList.add("open"); });
+  $("#mClose").addEventListener("click", function(){ mm.classList.remove("open"); });
+  $$("#mMenu a").forEach(function(a){ a.addEventListener("click", function(){ mm.classList.remove("open"); }); });
 
   /* ---- hero slideshow (video feel) ---- */
   var slides = $$(".hero-slide"), hi = 0;
@@ -33,98 +17,105 @@
     slides[hi].classList.remove("active");
     hi = (hi + 1) % slides.length;
     slides[hi].classList.add("active");
-  }, 6000);
+  }, 5500);
 
-  /* ---- menu panel + accordion ---- */
-  var panel = $("#menuPanel"), dim = $("#menuDim");
-  function setMenu(open){
-    panel.classList.toggle("open", open);
-    dim.classList.toggle("open", open);
-    document.body.style.overflow = open ? "hidden" : "";
-  }
-  $("#menuOpen").addEventListener("click", function(){ setMenu(true); });
-  $("#menuClose").addEventListener("click", function(){ setMenu(false); });
-  dim.addEventListener("click", function(){ setMenu(false); });
-  $$(".menu-panel a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
-  $$(".menu-item-btn").forEach(function(btn){
-    btn.addEventListener("click", function(){ btn.parentElement.classList.toggle("open"); });
+  /* ---- header: transparent over hero, solid white after ---- */
+  var head = $("#siteHead");
+  function headState(){ head.classList.toggle("solid", window.scrollY > window.innerHeight * 0.82); }
+  window.addEventListener("scroll", headState, { passive:true }); headState();
+
+  /* ---- drag rows ---- */
+  $$("[data-drag]").forEach(function(row){
+    var down = false, startX = 0, startL = 0, moved = false;
+    row.addEventListener("pointerdown", function(e){ down = true; moved = false; startX = e.clientX; startL = row.scrollLeft; row.classList.add("dragging"); });
+    row.addEventListener("pointermove", function(e){ if (!down) return; var dx = e.clientX - startX; if (Math.abs(dx) > 4) moved = true; row.scrollLeft = startL - dx; });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ row.addEventListener(ev, function(){ down = false; row.classList.remove("dragging"); }); });
+    row.addEventListener("click", function(e){ if (moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   });
 
-  /* ---- news carousel: advance one card ---- */
-  var track = $("#newsTrack"), cards = $$(".news-card", track), idx = 0;
-  var prev = $("#newsPrev"), next = $("#newsNext");
-  function perView(){ return window.innerWidth <= 600 ? 1 : (window.innerWidth <= 900 ? 2 : 3); }
-  function maxIdx(){ return Math.max(0, cards.length - perView()); }
-  function drawNews(){
-    var w = cards[0].getBoundingClientRect().width + 30;
-    track.style.transform = "translateX(" + (-idx * w) + "px)";
-    prev.disabled = idx === 0;
-    next.disabled = idx >= maxIdx();
-    next.classList.toggle("active", idx < maxIdx());
-  }
-  next.addEventListener("click", function(){ if (idx < maxIdx()){ idx++; drawNews(); } });
-  prev.addEventListener("click", function(){ if (idx > 0){ idx--; drawNews(); } });
-  window.addEventListener("resize", function(){ idx = Math.min(idx, maxIdx()); drawNews(); });
-  drawNews();
-
-  /* ---- opening centre tabs ---- */
-  $$(".tab[data-tab]").forEach(function(tab){
-    tab.addEventListener("click", function(){
-      $$(".tab[data-tab]").forEach(function(t){ t.classList.remove("active"); });
-      $$(".tab-pane").forEach(function(p){ p.classList.remove("active"); });
-      tab.classList.add("active");
-      $("#pane-" + tab.getAttribute("data-tab")).classList.add("active");
+  /* ---- woman pill tabs ---- */
+  var wImg = $("#womanImg");
+  $$(".wpill").forEach(function(p){
+    p.addEventListener("click", function(){
+      $$(".wpill").forEach(function(x){ x.classList.remove("active"); });
+      p.classList.add("active");
+      wImg.src = p.getAttribute("data-img");
     });
   });
 
-  /* ---- spotlight carousel ---- */
-  var spot = $("#spotTrack"), dots = $$(".dot"), si = 0, total = 2;
-  function drawSpot(){
-    spot.style.transform = "translateX(" + (-si * 100) + "%)";
-    dots.forEach(function(d, i){ d.classList.toggle("active", i === si); });
-  }
-  $("#spotNext").addEventListener("click", function(){ si = (si + 1) % total; drawSpot(); });
-  $("#spotPrev").addEventListener("click", function(){ si = (si - 1 + total) % total; drawSpot(); });
-  setInterval(function(){ si = (si + 1) % total; drawSpot(); }, 7000);
+  /* ---- newsletter: subscribe enables with email, sends via WhatsApp ---- */
+  var email = $("#newsEmail"), btn = $("#newsBtn");
+  email.addEventListener("input", function(){ btn.disabled = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value); });
+  $("#newsForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!$("#newsHuman").checked){ alert("Please tick “I am a human” first."); return; }
+    var msg = "Hi Blomz Fashion, please add me to the list for new pieces: " + email.value;
+    window.open(WA + "?text=" + encodeURIComponent(msg), "_blank");
+  });
 
-  /* ---- live sales filter ---- */
-  var sets = {
-    recent: { big:["assets/lehenga1.jpg","LIVE SALE — 15% OFF ON TIKTOK LIVE"],
-              s1:["assets/saree1.jpg","MEGA SALE — DRESSES & GOWNS 20–40% OFF"],
-              s2:["assets/saree2.jpg","UNBOXING — NEW ARRIVALS, SIZES 36–60"] },
-    festive:{ big:["assets/lehenga2.jpg","DIWALI LIVE — 10% OFF ALL ITEMS"],
-              s1:["assets/bangles.png","HALDI FLORAL JEWELLERY — COMPLETE THE LOOK"],
-              s2:["assets/bridal.jpg","FESTIVE LEHENGAS — NEW STOCK LANDED"] }
-  };
-  $$(".tab[data-vtab]").forEach(function(tab){
-    tab.addEventListener("click", function(){
-      $$(".tab[data-vtab]").forEach(function(t){ t.classList.remove("active"); });
-      tab.classList.add("active");
-      var set = sets[tab.getAttribute("data-vtab")];
-      $("#vidBig").src = set.big[0];  $("#vidBigTitle").textContent = set.big[1];
-      $("#vidS1").src = set.s1[0];    $("#vidS1Title").textContent = set.s1[1];
-      $("#vidS2").src = set.s2[0];    $("#vidS2Title").textContent = set.s2[1];
+  /* ---- GSAP motion (falls back to visible if CDN fails) ---- */
+  if (!window.gsap){ $$(".reveal").forEach(function(el){ el.style.opacity = 1; el.style.transform = "none"; });
+    var st = $("#statementText"); if (st) st.innerHTML = st.textContent; return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Lenis smooth scroll, tied to ScrollTrigger */
+  if (window.Lenis){
+    var lenis = new Lenis({ lerp: 0.09 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(function(a){
+      a.addEventListener("click", function(e){
+        var target = $(a.getAttribute("href"));
+        if (target){ e.preventDefault(); lenis.scrollTo(target); }
+      });
     });
-  });
-
-  /* ---- partners marquee (loop x2 for seamless) ---- */
-  function fillRow(id, words){
-    var row = $(id), html = "";
-    for (var r = 0; r < 2; r++)
-      words.forEach(function(w){ html += "<span>" + w + "</span><i>✺</i>"; });
-    row.innerHTML = html;
   }
-  fillRow("#mq1", ["TIKTOK LIVE","WHATSAPP","DM TO ORDER","SELEGIE COURT","CDC VOUCHERS","LINKTREE"]);
-  fillRow("#mq2", ["SIZES 36–60","S–10XL","ELEGANT INDIAN WEAR","NEW STOCK WEEKLY","SINGAPORE","EST. 2025"]);
 
-  /* ---- list modal ---- */
-  var modal = $("#listModal");
-  $("#listOpen").addEventListener("click", function(){ modal.classList.add("open"); });
-  $("#listClose").addEventListener("click", function(){ modal.classList.remove("open"); });
-  modal.addEventListener("click", function(e){ if (e.target === modal) modal.classList.remove("open"); });
-  $("#listSend").addEventListener("click", function(){
-    var name = $("#listName").value.trim(), phone = $("#listPhone").value.trim();
-    var msg = "Hi Blomz Fashion, please add me to the list" + (name ? " — " + name : "") + (phone ? " (" + phone + ")" : "");
-    this.href = "https://wa.me/6593686357?text=" + encodeURIComponent(msg);
+  /* reveals: fade + rise, staggered within rows */
+  $$(".reveal").forEach(function(el){
+    gsap.to(el, { opacity:1, y:0, duration:1.1, ease:"power3.out",
+      scrollTrigger:{ trigger:el, start:"top 88%" } });
   });
+  $$(".drag-row").forEach(function(row){
+    gsap.from($$(".card", row), { opacity:0, y:60, duration:1, ease:"power3.out", stagger:0.12,
+      scrollTrigger:{ trigger:row, start:"top 85%" } });
+  });
+
+  /* statement: words darken as you scroll (grey -> ink) */
+  var stEl = $("#statementText");
+  var words = stEl.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter(function(x){ return x !== ""; });
+  stEl.innerHTML = words.map(function(w){
+    if (w.trim() === "") return " ";
+    if (w.indexOf("<em>") === 0) return '<span class="w">' + w + "</span>";
+    return w.split(/\s+/).filter(Boolean).map(function(x){ return '<span class="w">' + x + "</span>"; }).join(" ");
+  }).join(" ");
+  gsap.to("#statementText .w", { opacity:1, stagger:0.06, ease:"none",
+    scrollTrigger:{ trigger:".statement", start:"top 75%", end:"bottom 65%", scrub:true } });
+
+  /* hero + bespoke subtle parallax */
+  gsap.to(".hero-media", { yPercent:12, ease:"none",
+    scrollTrigger:{ trigger:".hero", start:"top top", end:"bottom top", scrub:true } });
+  gsap.fromTo(".bespoke-bg", { yPercent:-8 }, { yPercent:8, ease:"none",
+    scrollTrigger:{ trigger:".bespoke", start:"top bottom", end:"bottom top", scrub:true } });
+
+  /* woman: pinned horizontal scroll */
+  var track = $("#womanTrack");
+  function womanDist(){ return track.scrollWidth - window.innerWidth; }
+  gsap.to(track, { x:function(){ return -womanDist(); }, ease:"none",
+    scrollTrigger:{ trigger:".woman", start:"top top", end:function(){ return "+=" + womanDist(); },
+      pin:true, scrub:1, invalidateOnRefresh:true } });
+
+  /* crafted: pinned, image + stat swap as you scroll */
+  var cImgs = $$(".craft-img"), cStats = $$(".stat"), cIdx = -1;
+  gsap.to({}, { duration:1, ease:"none",
+    scrollTrigger:{ trigger:".crafted", start:"top top", end:"+=140%", pin:true, scrub:0.6,
+      onUpdate:function(self){
+        var idx = Math.min(2, Math.floor(self.progress * 3));
+        if (idx === cIdx) return; cIdx = idx;
+        cImgs.forEach(function(im, j){ im.classList.toggle("active", j === idx); });
+        cStats.forEach(function(s, j){ s.classList.toggle("active", j === idx); });
+      } } });
+
+  window.addEventListener("load", function(){ ScrollTrigger.refresh(); });
 })();
